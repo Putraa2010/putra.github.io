@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LANGGAN VARIASI | Automotive Store</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --red: #ff3030;
+            --dark: #080b12;
+            --card: #121824;
+            --white: #ffffff;
+            --gray: #a4adbd;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8,11,18,.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #252b38;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 8% 70px;
+            background:
+                linear-gradient(90deg, #080b12 10%, rgba(8,11,18,.88) 50%, rgba(8,11,18,.25)),
+                url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            color: var(--red);
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            color: #c2c9d5;
+            line-height: 1.9;
+            max-width: 520px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            margin-top: 30px;
+            background: var(--red);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-4px);
+        }
+
+        /* GENERAL */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title small {
+            color: var(--red);
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .section-title h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* PRODUCTS */
+        .products {
+            background: #0c1019;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid #242d3d;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red);
+            box-shadow: 0 10px 35px #ff303025;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-info small {
+            color: var(--red);
+        }
+
+        .product-info h3 {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .product-info p {
+            color: var(--gray);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .product-info a {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--red);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .about-container img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .about-text small {
+            color: var(--red);
+            letter-spacing: 3px;
+        }
+
+        .about-text h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            margin: 15px 0;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* SERVICES */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .service-card {
+            text-align: center;
+            background: var(--card);
+            padding: 35px 25px;
+            border-radius: 12px;
+            border: 1px solid #242d3d;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--red);
+            transform: translateY(-6px);
+        }
+
+        .service-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, #151c29, #080b12);
+        }
+
+        .contact h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #252b38;
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #101622;
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .product-grid,
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero {
+                background-position: center;
+            }
+
+            .section-title h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">LANGGAN<span> VARIASI.</span></div>
+
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">HOME</a></li>
+            <li><a href="#products" onclick="closeMenu()">PRODUK</a></li>
+            <li><a href="#about" onclick="closeMenu()">TENTANG</a></li>
+            <li><a href="#services" onclick="closeMenu()">LAYANAN</a></li>
+            <li><a href="#contact" onclick="closeMenu()">KONTAK</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO LANGGAN VARIASI</div>
+
+        <h1>
+            UPGRADE YOUR<br>
+            <span>STYLE.</span>
+        </h1>
+
+        <p>
+            Tingkatkan tampilan kendaraanmu dengan berbagai
+            aksesoris dan perlengkapan variasi berkualitas.
+            Tampil beda, lebih keren, dan penuh gaya bersama
+            Langgan Variasi.
+        </p>
+
+        <a href="#products" class="btn">JELAJAHI PRODUK →</a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <div class="section-title">
+        <small>OUR COLLECTION</small>
+        <h2>PRODUK UNGGULAN</h2>
+        <p>Temukan berbagai produk variasi terbaik.</p>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800" alt="Aksesoris motor">
+            <div class="product-info">
+                <small>PRODUCT 01</small>
+                <h3>Variasi Motor</h3>
+                <p>Aksesoris motor untuk meningkatkan tampilan dan karakter kendaraan.</p>
+                <a href="#contact">PESAN SEKARANG →</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Aksesoris mobil">
+            <div class="product-info">
+                <small>PRODUCT 02</small>
+                <h3>Variasi Mobil</h3>
+                <p>Berbagai perlengkapan dan aksesoris untuk mobil kesayanganmu.</p>
+                <a href="#contact">PESAN SEKARANG →</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800" alt="Sparepart kendaraan">
+            <div class="product-info">
+                <small>PRODUCT 03</small>
+                <h3>Sparepart & Aksesoris</h3>
+                <p>Perlengkapan kendaraan dengan pilihan produk yang beragam.</p>
+                <a href="#contact">PESAN SEKARANG →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-container">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1000" alt="Workshop">
+
+        <div class="about-text">
+            <small>ABOUT US</small>
+            <h2>MORE THAN JUST VARIATION.</h2>
+            <p>
+                Langgan Variasi hadir untuk memenuhi kebutuhan
+                aksesoris dan variasi kendaraanmu. Kami berkomitmen
+                memberikan pilihan produk yang menarik, pelayanan
+                ramah, dan pengalaman belanja yang nyaman.
+            </p>
+
+            <a href="#contact" class="btn">HUBUNGI KAMI</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:#0c1019">
+    <div class="section-title">
+        <small>WHY CHOOSE US</small>
+        <h2>LAYANAN KAMI</h2>
+        <p>Kepuasan pelanggan adalah prioritas kami.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="icon">🏆</div>
+            <h3>Produk Berkualitas</h3>
+            <p>Menawarkan pilihan aksesoris dan variasi kendaraan.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">⚡</div>
+            <h3>Pelayanan Cepat</h3>
+            <p>Pelayanan ramah dan proses pemesanan yang mudah.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🤝</div>
+            <h3>Terpercaya</h3>
+            <p>Mengutamakan kenyamanan dan kepuasan pelanggan.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-title">
+        <small>GET IN TOUCH</small>
+        <h2>LET'S MAKE IT COOLER!</h2>
+        <p>Punya pertanyaan atau ingin memesan produk? Hubungi kami sekarang.</p>
+
+        <a href="https://wa.me/6281234567890"
+           target="_blank" class="btn">
+           HUBUNGI VIA WHATSAPP →
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 LANGGAN VARIASI. ALL RIGHTS RESERVED.</p>
+    <p style="margin-top:8px">Designed with passion ⚡</p>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    function closeMenu() {
+        document.getElementById("navLinks").classList.remove("active");
+    }
+</script>
+
+</body>
+</html>
